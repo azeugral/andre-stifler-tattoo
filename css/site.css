@@ -314,8 +314,11 @@ h2{font-weight:400;letter-spacing:0;text-wrap:balance}
 .mu-trilho.t2{grid-column:4}.mu-trilho.t3{grid-column:5}
 .mu-rolo{display:flex;flex-direction:column;will-change:transform}
 .mu-t{margin:0;padding-bottom:10px;flex:none}
-.mu-t img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;-webkit-user-drag:none;user-select:none;filter:grayscale(1) brightness(.46) contrast(1.06);transition:filter 1s cubic-bezier(.16,.84,.32,1)}
-.mu-t.acesa img{filter:grayscale(0) brightness(1) contrast(1)}
+.mu-t img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.mu-t{position:relative}
+.mu-t .mu-cor{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity 1s cubic-bezier(.16,.84,.32,1)}
+.mu-linha .mu-t .mu-cor{height:100%;width:100%}
+.mu-t.acesa .mu-cor.ok{opacity:1}
 .mu-sobe{animation:mu-sobe var(--dur,64s) linear infinite}
 .mu-desce{animation:mu-desce var(--dur,56s) linear infinite}
 .mu-esq{animation:mu-esq var(--dur,80s) linear infinite}
@@ -370,3 +373,12 @@ h2{font-weight:400;letter-spacing:0;text-wrap:balance}
   .mu-txt{gap:9px}
   .mu .bts{margin-top:0}
 }
+/* ===== leveza: grão do fundo vivo numa camada menor; no celular parado ===== */
+body::after{inset:-8%!important}
+@keyframes fv-grao{0%{transform:translate3d(0,0,0)}16%{transform:translate3d(-14px,10px,0)}33%{transform:translate3d(10px,-16px,0)}50%{transform:translate3d(-8px,18px,0)}66%{transform:translate3d(16px,4px,0)}83%{transform:translate3d(-16px,-10px,0)}}
+@media (max-width:900px){body::after{animation:none!important}body::before{animation-duration:60s}}
+/* simetria: Sobre em duas metades iguais */
+.sobre-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:900px){.sobre-in{grid-template-columns:1fr}}
+/* simetria: filtros em 2x2 no celular, nada sozinho na segunda linha */
+@media (max-width:600px){.filtros{display:grid;grid-template-columns:1fr 1fr;max-width:360px}.filtros button{padding:12px 8px}}

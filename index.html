@@ -133,7 +133,7 @@
     <p class="lead">Atendimento com hora marcada. Aceita cartão, exceto Banese.</p>
   </div>
   <div class="onde-in rev">
-    <iframe title="Mapa do bairro Santa Maria, Aracaju" src="https://www.google.com/maps?q=Santa+Maria,+Aracaju+-+SE&output=embed" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe title="Mapa do bairro Santa Maria, Aracaju" data-src="https://www.google.com/maps?q=Santa+Maria,+Aracaju+-+SE&output=embed" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
   <div class="centro rev"><a class="bt bt-cor" href="https://wa.me/5579999126312" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
 </section>
@@ -155,5 +155,6 @@
 
 <script src="js/obras.js?v=1"></script>
 <script src="js/main.js?v=1"></script>
+<script>(function(){var f=document.querySelector("iframe[data-src]");if(!f)return;var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.src=f.dataset.src;io.disconnect();}},{rootMargin:"900px 0px"});io.observe(f);})();</script>
 </body>
 </html>

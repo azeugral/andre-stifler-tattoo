@@ -61,7 +61,16 @@
         if (melhor) acesas.push(melhor);
       });
     }
-    acesas.forEach(function (f) { f.classList.add('acesa'); });
+    acesas.forEach(function (f) {
+      var cor = f.querySelector('.mu-cor');
+      if (!cor) {
+        var n = f.querySelector('img').getAttribute('src').split('/').pop();
+        cor = new Image(); cor.className = 'mu-cor'; cor.alt = ''; cor.decoding = 'async'; cor.draggable = false;
+        cor.onload = function () { cor.classList.add('ok'); };
+        cor.src = 'img/mc/' + n; f.appendChild(cor);
+      }
+      f.classList.add('acesa');
+    });
   }
   var vis = true;
   new IntersectionObserver(function (e) { vis = e[0].isIntersecting; hero.classList.toggle('parado', !vis); }).observe(hero);
@@ -91,7 +100,7 @@
   OBRAS.forEach(function (p, i) {
     var f = d.createElement('figure'); f.className = 'item'; f.tabIndex = 0; f.dataset.i = i;
     f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ampliar: ' + p.t);
-    f.innerHTML = '<div class="fr"><img src="img/p/' + p.c + '.webp" alt="' + p.t + ', tatuagem de André Stifler Tattoo" width="720" height="900"></div>';
+    f.innerHTML = '<div class="fr"><img src="img/p/' + p.c + '.webp" srcset="img/p4/' + p.c + '.webp 480w, img/p/' + p.c + '.webp 720w" sizes="(max-width:700px) 48vw, (max-width:1100px) 32vw, 340px" decoding="async" alt="' + p.t + ', tatuagem de André Stifler Tattoo" width="720" height="900"></div>';
     grade.appendChild(f);
   });
   var itens = [].slice.call(grade.children);
